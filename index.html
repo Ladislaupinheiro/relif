@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Relif</title>
+  <meta name="description" content="Relif: alivie a cabeça. Gestão das suas frentes de trabalho.">
+  <meta name="theme-color" content="#0c0d0f">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Relif">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // aplica o tema antes de pintar, evitando flash (sem escolha guardada: escuro)
+    document.documentElement.dataset.theme = 'dark';
+    try { var t = localStorage.getItem('relif-theme'); if (t) document.documentElement.dataset.theme = t;
+      var a = localStorage.getItem('relif-accent'); if (a) document.documentElement.dataset.accent = a;
+      if (localStorage.getItem('relif-nav')) document.documentElement.dataset.nav = 'collapsed';
+      var s = localStorage.getItem('relif-size'); if (s) document.documentElement.dataset.size = s; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <nav id="nav" class="nav" aria-label="Principal"></nav>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+  <button id="fab" class="fab" aria-label="Captura rápida" title="Captura rápida"></button>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
